@@ -61,9 +61,8 @@ a { color: inherit; }
 }
 
 .wordmark-mark {
-  width: 30px;
-  height: 30px;
-  display: block;
+  font-size: 1.6rem;
+  line-height: 1;
 }
 
 nav { display: flex; gap: 22px; font: 500 0.95rem var(--mono); }
