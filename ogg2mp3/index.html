@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OGG to MP3 — drifterduck</title>
+  <meta name="description" content="Convert OGG (Vorbis or Opus) files to MP3 right in your browser. Nothing is uploaded. Keeps title, artist and album.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="ogg2mp3.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="../" aria-label="drifterduck, home">
+      <span class="wordmark-mark" aria-hidden="true"></span>
+      drifterduck
+    </a>
+    <nav>
+      <a href="../#tools">Tools</a>
+      <a href="../#support">Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro intro-tool">
+      <p class="eyebrow">Audio · runs in your browser · nothing is uploaded</p>
+      <h1>OGG to MP3</h1>
+      <p class="lede">
+        Drop OGG files or a whole music folder. They are converted on your own computer and
+        keep their title, artist, album and track number. Your files never leave this device.
+      </p>
+    </section>
+
+    <section class="converter" aria-label="Converter">
+      <label id="drop" class="drop" tabindex="0">
+        <input id="fileInput" type="file" accept=".ogg,.oga,.opus,audio/ogg" multiple hidden>
+        <svg class="drop-icon" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12"/><path d="M22 11v16m-7-7 7 7 7-7M13 32h18"/></svg>
+        <strong>Drop OGG files or a folder here</strong>
+        <span class="drop-hint">or <u>choose files</u> ·
+          <button id="folderBtn" type="button" class="link">choose a folder</button></span>
+      </label>
+      <input id="folderInput" type="file" webkitdirectory hidden>
+
+      <div class="options">
+        <label>Quality
+          <select id="bitrate">
+            <option value="128">128 kbit/s · small</option>
+            <option value="192" selected>192 kbit/s · good</option>
+            <option value="256">256 kbit/s · very good</option>
+            <option value="320">320 kbit/s · best</option>
+          </select>
+        </label>
+        <label class="check">
+          <input id="useFolders" type="checkbox" checked>
+          Fill missing tags from folders (Artist / Album / 01 - Title.ogg)
+        </label>
+      </div>
+
+      <div id="summary" class="summary" hidden>
+        <span id="summaryText"></span>
+        <span class="summary-actions">
+          <button id="zipBtn" class="button" type="button" disabled>Download all (.zip)</button>
+          <button id="clearBtn" class="button button-ghost" type="button">Clear</button>
+        </span>
+      </div>
+      <ol id="list" class="files"></ol>
+    </section>
+
+    <section class="about notes">
+      <h2>Good to know</h2>
+      <ul class="facts">
+        <li>Works with Ogg Vorbis and Ogg Opus. Firefox and Chrome read both; older Safari versions may not.</li>
+        <li>Converting a lossy format to another lossy format loses a little quality. 192 kbit/s or more keeps that inaudible for most music.</li>
+        <li>Large folders are fine, but the zip is built in memory: for many gigabytes, convert in batches.</li>
+        <li>Started as a small Python script for my own music library (2025), rebuilt for the browser.</li>
+        <li>MP3 encoding by <a href="https://lame.sourceforge.io/">LAME</a> via lamejs (LGPL, <a href="vendor/lamejs-LICENSE.txt">licence</a>).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 drifterduck</span>
+    <a href="/imprint.html">Imprint</a>
+    <a href="/privacy.html">Privacy</a>
+  </footer>
+
+  <script src="ogg2mp3.js"></script>
+</body>
+</html>
